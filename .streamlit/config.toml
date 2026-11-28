@@ -1,0 +1,31 @@
+[theme]
+base = "light"
+primaryColor = "#1F4FD8"
+backgroundColor = "#FAFAFB"
+secondaryBackgroundColor = "#F4F5F7"
+textColor = "#12161C"
+font = "sans serif"
+
+[server]
+headless = true
+port = 8501
+address = "0.0.0.0"
+maxUploadSize = 20
+enableStaticServing = false
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
+serverAddress = "localhost"
+
+[runner]
+magicEnabled = false
+fastReruns = true
+
+[client]
+showErrorDetails = false
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[logger]
+level = "info"

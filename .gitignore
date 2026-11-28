@@ -1,0 +1,49 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+ENV/
+
+# ---- Testing / tooling ----
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# ---- Environment ----
+.env
+.env.*
+!.env.example
+
+# ---- Application output ----
+logs/
+*.log
+metrics/*
+!metrics/.gitkeep
+
+# ---- Model weights (supplied manually, never committed) ----
+models/*.pt
+models/*.onnx
+models/*.engine
+models/*.torchscript
+!models/.gitkeep
+
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

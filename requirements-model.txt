@@ -1,0 +1,10 @@
+# ---------------------------------------------------------------------------
+# Model runtime requirements (inference only)
+# Install with:  python -m pip install -r requirements-model.txt
+#
+# The application starts without these packages and shows a clear notice that
+# the detection model is unavailable. Installing them together with
+# models/best.pt enables detection.
+# ---------------------------------------------------------------------------
+ultralytics>=8.2,<9.0
+torch>=2.2
