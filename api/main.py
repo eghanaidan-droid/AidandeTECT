@@ -1,5 +1,10 @@
 
 import os
+
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["NUMEXPR_NUM_THREADS"] = "1"
 import io
 import base64
 from pathlib import Path
@@ -11,7 +16,12 @@ import numpy as np
 from PIL import Image, ImageOps
 from fastapi import FastAPI, File, UploadFile, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+import torch
 from ultralytics import YOLO
+
+torch.set_num_threads(1)
+torch.set_num_interop_threads(1)
+cv2.setNumThreads(1)
 from starlette.concurrency import run_in_threadpool
 
 
@@ -84,7 +94,7 @@ def process_image(contents, confidence):
             raise ValueError("Image dimensions too large")
 
         image = ImageOps.exif_transpose(image).convert("RGB")
-        image.thumbnail((1600, 1600))
+        image.thumbnail((640, 640))
         image_array = np.array(image)
 
     except Exception:
@@ -102,7 +112,7 @@ def process_image(contents, confidence):
         prediction = model.predict(
             source=image_bgr,
             conf=confidence,
-            imgsz=640,
+            imgsz=320,
             device="cpu",
             verbose=False
         )[0]
